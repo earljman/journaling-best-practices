@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Converging Evening Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,300;1,8..60,400;1,8..60,500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F0E8;
+  --bg-card: #EDE8DF;
+  --bg-card-hover: #E8E2D8;
+  --text: #2C2825;
+  --text-secondary: #5C5650;
+  --text-muted: #8A8279;
+  --accent: #C4956A;
+  --accent-light: rgba(196, 149, 106, 0.15);
+  --accent-medium: rgba(196, 149, 106, 0.3);
+  --blue: #4A5568;
+  --blue-light: rgba(74, 85, 104, 0.1);
+  --warning: #B85C4E;
+  --warning-light: rgba(184, 92, 78, 0.08);
+  --warning-border: rgba(184, 92, 78, 0.3);
+  --green: #6B8F71;
+  --green-light: rgba(107, 143, 113, 0.08);
+  --green-border: rgba(107, 143, 113, 0.3);
+  --serif: 'Source Serif 4', 'Georgia', serif;
+  --mono: 'IBM Plex Mono', 'Menlo', monospace;
+  --measure: 38rem;
+  --gutter: 1.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  padding: 0;
+}
+
+article {
+  max-width: calc(var(--measure) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: var(--gutter);
+  padding-top: 4rem;
+  padding-bottom: 6rem;
+}
+
+/* ---- Spine nav (desktop) ---- */
+.spine {
+  position: fixed;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  z-index: 100;
+}
+
+.spine-line {
+  width: 1px;
+  height: 2rem;
+  background: var(--accent-medium);
+}
+
+.spine-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-medium);
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+  position: relative;
+}
+
+.spine-dot.active {
+  background: var(--accent);
+  transform: scale(1.4);
+}
+
+.spine-dot .spine-label {
+  position: absolute;
+  left: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.spine-dot:hover .spine-label,
+.spine-dot.active .spine-label {
+  opacity: 1;
+}
+
+@media (max-width: 1100px) {
+  .spine { display: none; }
+}
+
+/* ---- Typography ---- */
+h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 4rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.citation {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+em { font-style: italic; }
+strong { font-weight: 600; }
+
+/* ---- Five-move diagram ---- */
+.five-moves {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 2.5rem 0 3rem;
+  padding: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.move-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-shrink: 0;
+  min-width: 5.5rem;
+}
+
+.move-step-num {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.move-step-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.move-step-arrow {
+  flex-shrink: 0;
+  width: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-medium);
+  font-size: 1.2rem;
+  padding-bottom: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .five-moves {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .move-step {
+    flex-direction: row;
+    gap: 0.75rem;
+    min-width: unset;
+    text-align: left;
+  }
+  .move-step-arrow {
+    transform: rotate(90deg);
+    padding-bottom: 0;
+    width: auto;
+    margin-left: 0.65rem;
+    height: 1.5rem;
+  }
+}
+
+/* ---- Sequencing principle ---- */
+.sequencing {
+  font-size: 1.15rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 1.5rem 0;
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--accent-medium);
+  border-bottom: 1px solid var(--accent-medium);
+}
+
+/* ---- Routine timeline ---- */
+.routine-timeline {
+  position: relative;
+  padding-left: 4.5rem;
+  margin: 2rem 0;
+}
+
+.routine-timeline::before {
+  content: '';
+  position: absolute;
+  left: 1.8rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent-medium);
+}
+
+.routine-move {
+  position: relative;
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-card);
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.routine-move.essential {
+  border-left: 3px solid var(--accent);
+}
+
+.routine-move.optional {
+  opacity: 0.85;
+}
+
+.routine-move .time-badge {
+  position: absolute;
+  left: -4.5rem;
+  top: 1.25rem;
+  width: 3.2rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.routine-move .time-dot {
+  position: absolute;
+  left: -2.85rem;
+  top: 1.55rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+
+.routine-move.optional .time-dot {
+  background: var(--accent-medium);
+}
+
+.routine-move-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  cursor: default;
+}
+
+.routine-move-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.routine-move-body {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.routine-move-body p { margin-bottom: 0.5rem; }
+.routine-move-body p:last-child { margin-bottom: 0; }
+
+.source-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0.3rem 0.5rem;
+  margin-top: 0.75rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.source-toggle:hover {
+  background: var(--accent-light);
+}
+
+.source-toggle .chevron {
+  display: inline-block;
+  transition: transform 0.2s;
+  font-size: 0.55rem;
+}
+
+.source-toggle.open .chevron {
+  transform: rotate(90deg);
+}
+
+.source-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.source-panel.open {
+  max-height: 30rem;
+}
+
+.source-panel-inner {
+  padding: 0.75rem 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.source-panel-inner .source-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  align-items: baseline;
+}
+
+.source-panel-inner .source-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  flex-shrink: 0;
+  min-width: 5rem;
+}
+
+/* Dosha highlight */
+.dosha-vata, .dosha-pitta, .dosha-kapha {
+  transition: background 0.3s, border-left-color 0.3s;
+}
+
+body.highlight-vata .dosha-vata,
+body.highlight-pitta .dosha-pitta,
+body.highlight-kapha .dosha-kapha {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+}
+
+/* ---- 5-minute card ---- */
+.five-min-card {
+  background: var(--bg-card);
+  border-radius: 10px;
+  padding: 2rem;
+  margin: 2rem 0;
+  border: 1px solid var(--accent-medium);
+}
+
+.five-min-card .move-row {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(196, 149, 106, 0.12);
+}
+
+.five-min-card .move-row:last-child {
+  border-bottom: none;
+}
+
+.five-min-card .move-time {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  min-width: 3rem;
+}
+
+.five-min-card .move-name {
+  font-weight: 600;
+  min-width: 7rem;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+.five-min-card .move-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .five-min-card .move-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+/* ---- Rumination vs Reflection ---- */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+
+@media (max-width: 600px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compare-col {
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.compare-col.reflection {
+  background: var(--green-light);
+  border: 1px solid var(--green-border);
+}
+
+.compare-col.rumination {
+  background: var(--warning-light);
+  border: 1px solid var(--warning-border);
+}
+
+.compare-col h3 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.compare-col .compare-driver {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.reflection .compare-driver { color: var(--green); }
+.rumination .compare-driver { color: var(--warning); }
+
+.compare-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.compare-col li {
+  font-size: 0.95rem;
+  font-style: italic;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  line-height: 1.5;
+}
+
+.compare-col li:last-child { border-bottom: none; }
+
+.compare-outcome {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+
+.reflection .compare-outcome { color: var(--green); }
+.rumination .compare-outcome { color: var(--warning); }
+
+/* ---- Warning callout ---- */
+.warning-callout {
+  background: var(--warning-light);
+  border-left: 3px solid var(--warning);
+  border-radius: 0 8px 8px 0;
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
+}
+
+.warning-callout .warning-title {
+  font-weight: 600;
+  color: var(--warning);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.warning-callout p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ---- Convergence table ---- */
+.convergence-table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0 2rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.convergence-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  min-width: 36rem;
+}
+
+.convergence-table thead th {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--accent-medium);
+  white-space: nowrap;
+}
+
+.convergence-table thead th:nth-child(1) { width: 12%; }
+.convergence-table thead th:nth-child(2) { width: 38%; }
+.convergence-table thead th:nth-child(3) { width: 22%; }
+.convergence-table thead th:nth-child(4) { width: 28%; }
+
+.convergence-table tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(196, 149, 106, 0.12);
+  vertical-align: top;
+  color: var(--text-secondary);
+}
+
+.convergence-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.tradition-link {
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent);
+  transition: border-color 0.2s;
+}
+
+.tradition-link:hover {
+  border-bottom-style: solid;
+}
+
+.tradition-detail {
+  display: none;
+}
+
+.tradition-detail.open {
+  display: block;
+}
+
+.tradition-detail-inner {
+  padding: 0.6rem 0 0.2rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ---- Dosha cards ---- */
+.dosha-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 700px) {
+  .dosha-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dosha-card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 1.25rem;
+  border-top: 3px solid var(--accent-medium);
+  transition: border-color 0.3s, background 0.3s;
+}
+
+body.highlight-vata .dosha-card.dosha-vata,
+body.highlight-pitta .dosha-card.dosha-pitta,
+body.highlight-kapha .dosha-card.dosha-kapha {
+  border-top-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.dosha-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.dosha-card ul {
+  padding-left: 1.1rem;
+  margin: 0;
+}
+
+.dosha-card li {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+/* ---- Dosha filter ---- */
+.dosha-filter {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.dosha-filter-btn {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--accent-medium);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.dosha-filter-btn:hover {
+  background: var(--accent-light);
+  color: var(--text);
+}
+
+.dosha-filter-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+/* ---- FAQ ---- */
+.faq-item {
+  margin-bottom: 1.5rem;
+}
+
+.faq-item .faq-q {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  font-style: italic;
+}
+
+.faq-item .faq-a {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ---- Closing ---- */
+.closing {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--accent-medium);
+}
+
+.closing p {
+  font-size: 1.08rem;
+  line-height: 1.8;
+  letter-spacing: -0.005em;
+}
+
+.closing p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Glosses ---- */
+.gloss {
+  border-bottom: 1px dotted var(--text-muted);
+  cursor: help;
+  position: relative;
+}
+
+.gloss-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.03em;
+  padding: 0.4rem 0.65rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 50;
+  max-width: 16rem;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.gloss:hover .gloss-tip,
+.gloss:focus .gloss-tip {
+  opacity: 1;
+}
+
+/* On mobile, glosses use tap */
+@media (hover: none) {
+  .gloss-tip {
+    display: none;
+  }
+  .gloss.show-tip .gloss-tip {
+    display: block;
+    opacity: 1;
+  }
+}
+
+/* ---- Dosha explainer (hidden by default) ---- */
+.dosha-explainer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.dosha-explainer.open {
+  max-height: 30rem;
+}
+
+.dosha-explainer-inner {
+  padding: 1rem 1.5rem;
+  background: var(--bg-card);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ---- Utility ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+.spacer-sm { height: 1rem; }
+.spacer-md { height: 2rem; }
+.spacer-lg { height: 3rem; }
+
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  article { padding-top: 2rem; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.3rem; margin-top: 3rem; }
+  .routine-timeline { padding-left: 3.5rem; }
+  .routine-move .time-badge { left: -3.5rem; width: 2.5rem; font-size: 0.6rem; }
+  .routine-move .time-dot { left: -1.85rem; }
+  .routine-timeline::before { left: 0.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Spine nav -->
+<nav class="spine" aria-label="Section navigation">
+  <button class="spine-dot active" data-target="opening" title="Arrive">
+    <span class="spine-label">Arrive</span>
+  </button>
+  <div class="spine-line"></div>
+  <button class="spine-dot" data-target="routine" title="The practice">
+    <span class="spine-label">The practice</span>
+  </button>
+  <div class="spine-line"></div>
+  <button class="spine-dot" data-target="warnings" title="Warnings">
+    <span class="spine-label">Warnings</span>
+  </button>
+  <div class="spine-line"></div>
+  <button class="spine-dot" data-target="convergence" title="Convergence">
+    <span class="spine-label">Convergence</span>
+  </button>
+  <div class="spine-line"></div>
+  <button class="spine-dot" data-target="closing" title="Close">
+    <span class="spine-label">Close</span>
+  </button>
+</nav>
+
+<article>
+
+  <!-- ============ 1. OPENING ============ -->
+  <section id="opening">
+    <h1>The Converging Evening Review</h1>
+    <p class="subtitle">A 30-minute nightly practice at the intersection of contemplative spirituality, Ayurveda, and affective science</p>
+
+    <p>Three very different traditions&mdash;2,000-year-old contemplative spirituality, classical Ayurveda, and contemporary affective science&mdash;independently converge on the same five-move structure for an end-of-day practice. That convergence is the most useful finding, because it lets you build a single nightly routine that satisfies all three frameworks at once rather than choosing between them. Spiritual practices supply the meaning frame: the day belongs to something larger than you. Ayurveda supplies the body-first wind-down that science confirms is necessary for the mind to actually quiet. Modern psychology supplies the evidence-based prompts and the warning labels&mdash;particularly that bedtime is the wrong moment for trauma processing or unstructured worry.</p>
+
+    <div class="five-moves" role="list" aria-label="The five moves">
+      <div class="move-step" role="listitem">
+        <div class="move-step-num">1</div>
+        <div class="move-step-name">Arrive</div>
+      </div>
+      <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
+      <div class="move-step" role="listitem">
+        <div class="move-step-num">2</div>
+        <div class="move-step-name">Thank</div>
+      </div>
+      <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
+      <div class="move-step" role="listitem">
+        <div class="move-step-num">3</div>
+        <div class="move-step-name">Review</div>
+      </div>
+      <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
+      <div class="move-step" role="listitem">
+        <div class="move-step-num">4</div>
+        <div class="move-step-name">Release</div>
+      </div>
+      <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
+      <div class="move-step" role="listitem">
+        <div class="move-step-num">5</div>
+        <div class="move-step-name">Set intention</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. THE 30-MINUTE ROUTINE ============ -->
+  <section id="routine">
+    <h2>The practice</h2>
+
+    <p class="sequencing">Body before heart, heart before mind, mind before sleep.</p>
+
+    <p>Embodied calming opens parasympathetic tone so the reflection that follows is reflection, not rumination. The routine ends on the most sleep-conducive moves: gratitude, cognitive offload, surrender. The total fits in 30&nbsp;minutes; on busy nights, keep only the moves marked with a gold bar to trim to 15.</p>
+
+    <div class="routine-timeline">
+
+      <!-- Move 1: Body-arrival -->
+      <div class="routine-move essential dosha-vata dosha-pitta dosha-kapha" data-move="arrive">
+        <div class="time-badge">0&ndash;6<br>min</div>
+        <div class="time-dot"></div>
+        <div class="routine-move-header">
+          <span class="routine-move-name">Body-arrival</span>
+        </div>
+        <div class="routine-move-body">
+          <p><span class="gloss" tabindex="0">Padabhyanga<span class="gloss-tip">Ayurvedic foot massage with warm oil, used to calm the nervous system before sleep</span></span> (3&nbsp;min, dosha-appropriate oil&mdash;<span class="dosha-vata">sesame for <span class="gloss" tabindex="0">vata<span class="gloss-tip">One of three Ayurvedic constitutions: characterized by air and space, tends toward anxiety, dryness, and restlessness</span></span></span>, <span class="dosha-pitta">coconut for <span class="gloss" tabindex="0">pitta<span class="gloss-tip">One of three Ayurvedic constitutions: characterized by fire and water, tends toward intensity, inflammation, and overwork</span></span></span>, <span class="dosha-kapha">mustard for <span class="gloss" tabindex="0">kapha<span class="gloss-tip">One of three Ayurvedic constitutions: characterized by earth and water, tends toward heaviness, sluggishness, and inertia</span></span></span>). Then 5&ndash;10 rounds of <span class="gloss" tabindex="0">Bhramari pranayama<span class="gloss-tip">Humming-bee breath: inhale through the nose, exhale while humming with lips closed, stimulates the vagus nerve</span></span> (humming-bee breath), eyes closed.</p>
+        </div>
+        <button class="source-toggle" aria-expanded="false">
+          <span class="chevron">&#9654;</span> Sources &amp; evidence
+        </button>
+        <div class="source-panel" aria-hidden="true">
+          <div class="source-panel-inner">
+            <div class="source-row"><span class="source-label">Ayurveda</span><span><em>Charaka Samhita</em> Su. 5/90&ndash;92 (padabhyanga); <em>Hatha Yoga Pradipika</em> 2/68 (Bhramari); <em>Ashtanga Hridaya</em> Su. 2, 20</span></div>
+            <div class="source-row"><span class="source-label">Spiritual</span><span>Compline opening; Centering Prayer settling gesture</span></div>
+            <div class="source-row"><span class="source-label">Science</span><span>Vagal activation via humming breath; positive pre-sleep cognitions mediate sleep quality (Wood et al., <em>J Psychosomatic Research</em> 2009); 2025 J-AIMS RCT on <span class="gloss" tabindex="0">pratimarsha nasya<span class="gloss-tip">Applying two drops of herbal oil per nostril, a gentle daily Ayurvedic practice for calming and clearing</span></span> and sleep onset</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Move 2: Threshold -->
+      <div class="routine-move optional" data-move="arrive">
+        <div class="time-badge">6&ndash;8<br>min</div>
+        <div class="time-dot"></div>
+        <div class="routine-move-header">
+          <span class="routine-move-name">Threshold</span>
+        </div>
+        <div class="routine-move-body">
+          <p>One sentence to mark the transition: a sign of the cross, <span class="gloss" tabindex="0"><em>Modeh Ani</em><span class="gloss-tip">Jewish morning prayer of gratitude; said in reverse here as an evening closing gesture</span></span> in reverse, "Bismillah," the opening of the Examen, or a single conscious breath naming "the day is over."</p>
+        </div>
+        <button class="source-toggle" aria-expanded="false">
+          <span class="chevron">&#9654;</span> Sources &amp; evidence
+        </button>
+        <div class="source-panel" aria-hidden="true">
+          <div class="source-panel-inner">
+            <div class="source-row"><span class="source-label">Spiritual</span><span>Liturgical threshold marking across traditions; Compline opening versicle</span></div>
+            <div class="source-row"><span class="source-label">Science</span><span>Signals the brain it can stop scanning for tasks; cognitive boundary-setting</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Move 3: Three Good Things -->
+      <div class="routine-move essential" data-move="thank">
+        <div class="time-badge">8&ndash;13<br>min</div>
+        <div class="time-dot"></div>
+        <div class="routine-move-header">
+          <span class="routine-move-name">Three good things</span>
+        </div>
+        <div class="routine-move-body">
+          <p>Write three specific gratitudes from today. For each one, add a one-line causal explanation: why did this good thing happen?</p>
+        </div>
+        <button class="source-toggle" aria-expanded="false">
+          <span class="chevron">&#9654;</span> Sources &amp; evidence
+        </button>
+        <div class="source-panel" aria-hidden="true">
+          <div class="source-panel-inner">
+            <div class="source-row"><span class="source-label">Science</span><span>Seligman, Steen, Park &amp; Peterson (<em>American Psychologist</em> 2005): 5&nbsp;min nightly for one week produced durable gains in happiness and reduced depressive symptoms at 1&nbsp;week, 1, 3, and 6&nbsp;months. Replicated by Mongrain &amp; Anselmo-Matthews (2012).</span></div>
+            <div class="source-row"><span class="source-label">Spiritual</span><span>Examen step 2; <em>Modeh Ani</em>; <span class="gloss" tabindex="0">muhasaba shukr<span class="gloss-tip">The gratitude component of the Sufi practice of self-accounting</span></span>; Pythagorean <em>Golden Verses</em> ("in what is right, rejoice")</span></div>
+            <div class="source-row"><span class="source-label">Ayurveda</span><span><span class="gloss" tabindex="0">Sattva<span class="gloss-tip">One of three gunas (qualities of mind) in Ayurvedic/Yogic philosophy: clarity, harmony, goodness</span></span> cultivation (<em>Bhagavad Gita</em> ch.&nbsp;14)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Move 4: Honest review -->
+      <div class="routine-move essential" data-move="review">
+        <div class="time-badge">13&ndash;20<br>min</div>
+        <div class="time-dot"></div>
+        <div class="routine-move-header">
+          <span class="routine-move-name">Honest review, framed as reflection</span>
+        </div>
+        <div class="routine-move-body">
+          <p>Walk mentally through the day. Write in three short lines: one <span class="gloss" tabindex="0">consolation<span class="gloss-tip">Ignatian term: a moment where you felt drawn toward life, connection, or purpose</span></span> (where you felt alive), one <span class="gloss" tabindex="0">desolation<span class="gloss-tip">Ignatian term: a moment of resistance, disconnection, or shutting down</span></span> (where you felt resistant or shut down), one moment to sit with.</p>
+          <p>If something distressing happened, switch to third-person self-distancing: "Why did <em>[your name]</em> react that way?" <span class="dosha-vata dosha-pitta dosha-kapha">Add a one-line <span class="gloss" tabindex="0">doshic<span class="gloss-tip">Relating to the three constitutional types in Ayurveda: vata, pitta, kapha</span></span>/<span class="gloss" tabindex="0">guna<span class="gloss-tip">Three qualities of mind in Yogic philosophy: sattva (clarity), rajas (agitation), tamas (inertia)</span></span> note: which dosha got disturbed, which guna predominated.</span></p>
+        </div>
+        <button class="source-toggle" aria-expanded="false">
+          <span class="chevron">&#9654;</span> Sources &amp; evidence
+        </button>
+        <div class="source-panel" aria-hidden="true">
+          <div class="source-panel-inner">
+            <div class="source-row"><span class="source-label">Science</span><span>Self-distanced journaling reduces rumination without effortful control (Kross et al. 2014, <em>JPSP</em>; Moser et al. 2017). Reflection vs. rumination distinction: Trapnell &amp; Campbell (1999). Cognitive reappraisal beats suppression (Webb et al. 2012, d&nbsp;=&nbsp;0.36).</span></div>
+            <div class="source-row"><span class="source-label">Spiritual</span><span>Examen step 3; Seneca's three questions (<em>De Ira</em> 3.36); <span class="gloss" tabindex="0">cheshbon hanefesh<span class="gloss-tip">Hebrew: accounting of the soul, a Jewish practice of moral self-examination</span></span>; Five Daily Recollections (<em>Upajjhatthana Sutta</em>, AN&nbsp;5.57)</span></div>
+            <div class="source-row"><span class="source-label">Ayurveda</span><span>Doshic check-in; <span class="gloss" tabindex="0">guna<span class="gloss-tip">Three qualities of mind: sattva (clarity), rajas (agitation), tamas (inertia)</span></span> review (<em>Bhagavad Gita</em> ch.&nbsp;14); Frawley's constitutional self-assessment</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Move 5: Release -->
+      <div class="routine-move essential" data-move="release">
+        <div class="time-badge">20&ndash;24<br>min</div>
+        <div class="time-dot"></div>
+        <div class="routine-move-header">
+          <span class="routine-move-name">Release</span>
+        </div>
+        <div class="routine-move-body">
+          <p>One line of forgiveness&mdash;toward another, toward self. Stoic phrasing works ("now I forgive you"); so does <span class="gloss" tabindex="0"><em>istighfar</em><span class="gloss-tip">Islamic prayer of repentance and seeking forgiveness from God</span></span> or the Bedtime <span class="gloss" tabindex="0">Shema<span class="gloss-tip">Central Jewish prayer declaring God's unity; the bedtime version (Kriat Shema al HaMitah) includes explicit forgiveness of anyone who wronged you that day</span></span> forgiveness clause. Briefly name and let go of one feeling.</p>
+        </div>
+        <button class="source-toggle" aria-expanded="false">
+          <span class="chevron">&#9654;</span> Sources &amp; evidence
+        </button>
+        <div class="source-panel" aria-hidden="true">
+          <div class="source-panel-inner">
+            <div class="source-row"><span class="source-label">Science</span><span>Cognitive reappraisal (Webb, Miles &amp; Sheeran, <em>Psychological Bulletin</em> 2012, d&nbsp;=&nbsp;0.36); self-distancing (Kross 2014); Buhle et al. 48-study fMRI meta-analysis confirms dlPFC engagement and amygdala quieting.</span></div>
+            <div class="source-row"><span class="source-label">Spiritual</span><span>Bedtime Shema forgiveness; Seneca's "now I forgive you"; <em>istighfar</em>; Buddhist dedication of merit</span></div>
+            <div class="source-row"><span class="source-label">Ayurveda</span><span><span class="gloss" tabindex="0">Atma-vichara<span class="gloss-tip">Self-inquiry ("Who am I?"), the central practice taught by Ramana Maharshi</span></span>; pitta-release journaling</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Move 6: WOOP + to-do -->
+      <div class="routine-move essential" data-move="intention">
+        <div class="time-badge">24&ndash;28<br>min</div>
+        <div class="time-dot"></div>
+        <div class="routine-move-header">
+          <span class="routine-move-name">Tomorrow: WOOP + to-do list</span>
+        </div>
+        <div class="routine-move-body">
+          <p>One sentence each: <strong>W</strong>ish (one meaningful goal), <strong>O</strong>utcome (vivid best result), <strong>O</strong>bstacle (the internal one), <strong>P</strong>lan ("If X, then Y"). Then a granular 3&ndash;5 item to-do list&mdash;the more specific, the faster you fall asleep.</p>
+        </div>
+        <button class="source-toggle" aria-expanded="false">
+          <span class="chevron">&#9654;</span> Sources &amp; evidence
+        </button>
+        <div class="source-panel" aria-hidden="true">
+          <div class="source-panel-inner">
+            <div class="source-row"><span class="source-label">Science</span><span>WOOP / Mental Contrasting with Implementation Intentions (Oettingen 2012, g&nbsp;=&nbsp;0.28&ndash;0.38). If-then planning (Gollwitzer &amp; Sheeran 2006, d&nbsp;=&nbsp;0.65 across 94&nbsp;studies). Bedtime to-do lists reduced sleep-onset latency by ~9&nbsp;min in a PSG RCT (Scullin et al., <em>JEP: General</em> 2018).</span></div>
+            <div class="source-row"><span class="source-label">Spiritual</span><span>Examen step 5; Marcus Aurelius's morning preview; <span class="gloss" tabindex="0">musharata<span class="gloss-tip">The morning intention-setting component of the Sufi daily cycle, paired with evening muhasaba (self-accounting)</span></span></span></div>
+            <div class="source-row"><span class="source-label">Ayurveda</span><span><span class="gloss" tabindex="0">Sankalpa<span class="gloss-tip">A heartfelt intention or resolve, set at the beginning or end of a yoga or meditation practice</span></span> (yogic intention-setting)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Move 7: Surrender -->
+      <div class="routine-move essential" data-move="intention">
+        <div class="time-badge">28&ndash;30<br>min</div>
+        <div class="time-dot"></div>
+        <div class="routine-move-header">
+          <span class="routine-move-name">Surrender</span>
+        </div>
+        <div class="routine-move-body">
+          <p>Close eyes. Either ask "Who am I?" once (<span class="gloss" tabindex="0"><em>atma-vichara</em><span class="gloss-tip">Self-inquiry practice taught by Ramana Maharshi: asking "Who am I?" and resting in the silence that follows</span></span>) and rest in the silence; or say the <span class="gloss" tabindex="0"><em>Nunc Dimittis</em><span class="gloss-tip">"Lord, now let your servant depart in peace"&mdash;the canticle that closes Christian Compline</span></span>, "Into your hands I commend my spirit," dedicate merit to all beings, or simply: "The day is yours, not mine." Then sleep.</p>
+        </div>
+        <button class="source-toggle" aria-expanded="false">
+          <span class="chevron">&#9654;</span> Sources &amp; evidence
+        </button>
+        <div class="source-panel" aria-hidden="true">
+          <div class="source-panel-inner">
+            <div class="source-row"><span class="source-label">Spiritual</span><span>Compline (<em>Nunc Dimittis</em>); Ramana Maharshi's <em>Nan Yar?</em> &sect;13&ndash;14; <span class="gloss" tabindex="0">Hamapil<span class="gloss-tip">Jewish bedtime blessing: surrendering one's soul to God before sleep</span></span> blessing; Buddhist dedication of merit</span></div>
+            <div class="source-row"><span class="source-label">Science</span><span>Cognitive offloading complete; the to-do list and reappraisal work is done, so the mind has nothing left to hold</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 3. FIVE-MINUTE VERSION ============ -->
+  <section id="five-min">
+    <h2>The 5-minute version</h2>
+    <p>For your first night, or any night when 30 minutes isn't happening. The practice that actually happens beats the practice that doesn't.</p>
+
+    <div class="five-min-card">
+      <div class="move-row">
+        <span class="move-time">1 min</span>
+        <span class="move-name">Breathe</span>
+        <span class="move-desc">Five rounds of <span class="gloss" tabindex="0">Bhramari<span class="gloss-tip">Humming-bee breath: inhale through the nose, exhale while humming with lips closed</span></span> (humming-bee breath), eyes closed. Inhale through the nose, exhale on a long hum with lips sealed.</span>
+      </div>
+      <div class="move-row">
+        <span class="move-time">2 min</span>
+        <span class="move-name">Gratitude</span>
+        <span class="move-desc">Name one specific good thing from today, aloud or on paper. Say why it happened.</span>
+      </div>
+      <div class="move-row">
+        <span class="move-time">2 min</span>
+        <span class="move-name">Tomorrow</span>
+        <span class="move-desc">Write one specific to-do item for tomorrow and one "if X, then Y" plan. Close your eyes. Done.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. RUMINATION VS REFLECTION ============ -->
+  <section id="warnings">
+    <h2>The most important distinction</h2>
+    <p>The same act of looking back at your day produces opposite effects depending on what drives it. Trapnell and Campbell (1999) distinguished two kinds of self-attention that look identical from the outside but diverge sharply in outcome. The framing of your prompts determines which one you are doing.</p>
+
+    <div class="compare-grid">
+      <div class="compare-col reflection">
+        <h3>Reflection</h3>
+        <div class="compare-driver">Curiosity-driven &middot; Meaning-focused</div>
+        <ul>
+          <li>"What did I learn today?"</li>
+          <li>"Where did I feel most alive?"</li>
+          <li>"What would I do differently, and why?"</li>
+          <li>"What surprised me?"</li>
+          <li>"Why did [my name] react that way?"</li>
+        </ul>
+        <div class="compare-outcome">Produces self-knowledge, emotional clarity, and better sleep.</div>
+      </div>
+      <div class="compare-col rumination">
+        <h3>Rumination</h3>
+        <div class="compare-driver">Threat-driven &middot; Repetitive</div>
+        <ul>
+          <li>"Why am I like this?"</li>
+          <li>"What's wrong with me?"</li>
+          <li>"Why does this keep happening?"</li>
+          <li>"What if it gets worse?"</li>
+          <li>"I should have known better."</li>
+        </ul>
+        <div class="compare-outcome">Predicts depression, insomnia, and sustained physiological arousal.</div>
+      </div>
+    </div>
+
+    <button class="source-toggle" aria-expanded="false">
+      <span class="chevron">&#9654;</span> The research behind this
+    </button>
+    <div class="source-panel" aria-hidden="true">
+      <div class="source-panel-inner">
+        <p>Trapnell &amp; Campbell (1999) showed that rumination (neuroticism-driven, threat-focused, repetitive) and reflection (openness-driven, curiosity-focused) are statistically independent dimensions, despite both involving self-attention. The self-distancing technique&mdash;writing about a distressing event in the third person, using your own name&mdash;shifts processing from rumination toward reflection without requiring effortful cognitive control (Kross et al. 2014, <em>JPSP</em>; Moser et al. 2017). MBCT-style decentering produces a standardized mean difference of &minus;0.51 for rumination reduction across 29 RCTs (Lyu et al. 2025, N=2,535).</p>
+      </div>
+    </div>
+
+    <!-- ============ 5. PENNEBAKER WARNING ============ -->
+    <div class="warning-callout">
+      <div class="warning-title">A warning about expressive writing at bedtime</div>
+      <p>Pennebaker-style expressive writing&mdash;writing openly about your deepest feelings concerning a difficult experience&mdash;reliably worsens mood and increases physiological arousal in the short term. The benefits are real but emerge weeks later. It is therefore the wrong practice immediately before sleep. Reserve it for earlier in the evening, in time-limited four-day courses, or for daytime&mdash;with therapist support if you are processing active trauma.</p>
+      <button class="source-toggle" aria-expanded="false" style="margin-top: 0.5rem;">
+        <span class="chevron">&#9654;</span> Sources
+      </button>
+      <div class="source-panel" aria-hidden="true">
+        <div class="source-panel-inner">
+          <p>Pennebaker &amp; Beall (1986); Frattaroli (2006) meta-analysis (r&nbsp;=&nbsp;.075, with short-term mood worsening well-documented). The original studies show reliable immune and health benefits at 4&ndash;6 week follow-up, but increased distress immediately after writing sessions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. CONVERGENCE TABLE ============ -->
+  <section id="convergence">
+    <h2>Why these three traditions converge</h2>
+    <p>The structural overlap is striking enough to tabulate. Each row is one of the five moves; each column shows what a different framework calls it and why it matters. Click any tradition name for its fuller story.</p>
+
+    <div class="convergence-table-wrap">
+      <table class="convergence-table">
+        <thead>
+          <tr>
+            <th>Move</th>
+            <th>Spiritual source</th>
+            <th>Ayurvedic source</th>
+            <th>Scientific evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Body-arrival</td>
+            <td>
+              <span class="tradition-link" data-tradition="compline">Compline</span> opening; <span class="tradition-link" data-tradition="centering">Centering Prayer</span> settling
+              <div class="tradition-detail" data-tradition="compline">
+                <div class="tradition-detail-inner">Christian Compline is a 10-minute liturgy whose entire theological function is rehearsing surrender into sleep. It ends with the Nunc Dimittis and "Into your hands I commend my spirit"&mdash;what Talmudic tradition calls "one-sixtieth of death."</div>
+              </div>
+              <div class="tradition-detail" data-tradition="centering">
+                <div class="tradition-detail-inner">Centering Prayer begins with a settling gesture&mdash;closing the eyes and silently introducing a sacred word&mdash;that functions as a threshold between activity and receptivity.</div>
+              </div>
+            </td>
+            <td><span class="gloss" tabindex="0">Padabhyanga<span class="gloss-tip">Ayurvedic foot massage with warm oil</span></span>, <span class="gloss" tabindex="0">nasya<span class="gloss-tip">Nasal oil application, two drops per nostril</span></span>, <span class="gloss" tabindex="0">Bhramari<span class="gloss-tip">Humming-bee breath</span></span></td>
+            <td>Vagal activation; positive pre-sleep cognitions (Wood 2009)</td>
+          </tr>
+          <tr>
+            <td>Gratitude</td>
+            <td>
+              <span class="tradition-link" data-tradition="examen">Examen</span> step 2; <em>Modeh Ani</em>; <span class="tradition-link" data-tradition="sufi">muhasaba</span> <em>shukr</em>; Pythagoras
+              <div class="tradition-detail" data-tradition="examen">
+                <div class="tradition-detail-inner">The Ignatian Examen, codified by Ignatius of Loyola (c. 1522&ndash;1548), runs five steps in 10&ndash;15 minutes. George Aschenbrenner's 1972 "Consciousness Examen" reframing recast it as making tacit emotional knowledge explicit&mdash;what cognitive scientists later called "affect labeling."</div>
+              </div>
+              <div class="tradition-detail" data-tradition="sufi">
+                <div class="tradition-detail-inner">Sufi muhasaba (self-accounting), grounded in Qur'an 59:18, sits inside a four-stage daily cycle: musharata (morning intention), muraqaba (mindful awareness), muhasaba (evening review), and mu'ataba (self-correction).</div>
+              </div>
+            </td>
+            <td><span class="gloss" tabindex="0">Sattva<span class="gloss-tip">Clarity, harmony, goodness&mdash;one of three qualities of mind</span></span> cultivation</td>
+            <td>Three Good Things (Seligman 2005, durable 6-month effects); Emmons &amp; McCullough 2003</td>
+          </tr>
+          <tr>
+            <td>Honest review</td>
+            <td>
+              Examen step 3; <span class="tradition-link" data-tradition="stoic">Seneca's three questions</span>; <span class="tradition-link" data-tradition="jewish"><em>cheshbon hanefesh</em></span>; <span class="tradition-link" data-tradition="buddhist">Five Recollections</span>
+              <div class="tradition-detail" data-tradition="stoic">
+                <div class="tradition-detail-inner">The Stoic evening review, recorded by Seneca in De Ira 3.36 and traceable back to the Pythagorean Golden Verses, asks three questions: what did I do badly, what did I do well, what could I do better&mdash;done in bed, with a famously forgiving tone.</div>
+              </div>
+              <div class="tradition-detail" data-tradition="jewish">
+                <div class="tradition-detail-inner">The Jewish bedtime Shema (Kriat Shema al HaMitah) adds an element the other traditions lack: explicit forgiveness of anyone who wronged you that day, before the Hamapil blessing surrenders sleep to God.</div>
+              </div>
+              <div class="tradition-detail" data-tradition="buddhist">
+                <div class="tradition-detail-inner">Buddhist evening practice in Theravada and Mahayana lineages combines a brief mindful review, the Five Daily Recollections (Upajjhatthana Sutta, AN 5.57), short metta, and dedication of merit&mdash;a deliberately outward close that prevents the practice from becoming self-absorbed.</div>
+              </div>
+            </td>
+            <td>Doshic check-in; <span class="gloss" tabindex="0">guna<span class="gloss-tip">Three qualities of mind: sattva, rajas, tamas</span></span> review</td>
+            <td>Reflection vs. rumination (Trapnell &amp; Campbell 1999); reappraisal (Gross)</td>
+          </tr>
+          <tr>
+            <td>Release</td>
+            <td>
+              Bedtime Shema forgiveness; Seneca's "now I forgive you"; <em>istighfar</em>; dedication of merit
+            </td>
+            <td><span class="gloss" tabindex="0">Atma-vichara<span class="gloss-tip">Self-inquiry: "Who am I?"</span></span>; pitta-release journaling</td>
+            <td>Self-distancing (Kross 2014); reappraisal (Webb 2012, d&nbsp;=&nbsp;0.36)</td>
+          </tr>
+          <tr>
+            <td>Forward intention</td>
+            <td>
+              Examen step 5; Marcus Aurelius; <span class="gloss" tabindex="0"><em>musharata</em><span class="gloss-tip">Morning intention-setting in the Sufi daily cycle</span></span>
+            </td>
+            <td><span class="gloss" tabindex="0">Sankalpa<span class="gloss-tip">A heartfelt intention or resolve</span></span></td>
+            <td>WOOP / if-then plans (Gollwitzer &amp; Sheeran, d&nbsp;=&nbsp;0.65); to-do list (Scullin 2018, &minus;9&nbsp;min sleep latency)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The convergence is not coincidence. Each tradition is solving the same problem from a different angle: the mind cannot release the day it has not metabolized, and metabolizing requires acknowledgment, meaning, and a closing gesture. Ayurveda adds a layer the other two underdevelop&mdash;that the body has to settle first, because a sympathetically aroused nervous system cannot do reflection. It can only do rumination.</p>
+  </section>
+
+  <!-- ============ 7. DOSHIC ADJUSTMENTS ============ -->
+  <section id="doshas">
+    <h2>Adjustments by constitution</h2>
+    <p>The base routine works for everyone. These modifications sharpen it for your <span class="gloss" tabindex="0">doshic<span class="gloss-tip">Relating to the three Ayurvedic constitutional types: vata (air/space), pitta (fire/water), kapha (earth/water)</span></span> type.</p>
+
+    <div class="dosha-filter">
+      <button class="dosha-filter-btn" data-dosha="vata">Vata</button>
+      <button class="dosha-filter-btn" data-dosha="pitta">Pitta</button>
+      <button class="dosha-filter-btn" data-dosha="kapha">Kapha</button>
+    </div>
+
+    <button class="source-toggle" aria-expanded="false" id="dosha-explainer-toggle" style="margin-bottom: 0.5rem;">
+      <span class="chevron">&#9654;</span> Not sure of your dosha?
+    </button>
+    <div class="dosha-explainer" id="dosha-explainer">
+      <div class="dosha-explainer-inner">
+        <p><strong>Vata</strong> (air and space) tends toward anxiety, restlessness, and dryness. If you run cold, worry at night, and have variable energy, vata is likely elevated. <strong>Pitta</strong> (fire and water) tends toward intensity, perfectionism, and overwork. If you run hot, stay up late being productive, and get irritable, pitta is likely elevated. <strong>Kapha</strong> (earth and water) tends toward heaviness, sluggishness, and attachment. If you feel hard to get moving, resist change, and sleep long but wake unrefreshed, kapha is likely elevated.</p>
+        <p>Most people have one or two dominant doshas. If you genuinely don't know, start with the vata defaults&mdash;sesame oil, longer body-arrival, externalizing worries on paper. They are safe and calming for most constitutions.</p>
+      </div>
+    </div>
+
+    <div class="dosha-cards">
+      <div class="dosha-card dosha-vata">
+        <h3>Vata</h3>
+        <ul>
+          <li>Extend <span class="gloss" tabindex="0">padabhyanga<span class="gloss-tip">Ayurvedic foot massage with warm oil</span></span> to 5 minutes with warm sesame oil</li>
+          <li>Externalize worries on paper rather than trying to think them through</li>
+          <li>Warm milk afterward; prioritize regularity above all</li>
+        </ul>
+      </div>
+      <div class="dosha-card dosha-pitta">
+        <h3>Pitta</h3>
+        <ul>
+          <li>Finish by 10 PM&mdash;non-negotiably. The pitta metabolic window (10 PM&ndash;2 AM) is for repair, not productive late-night reflection</li>
+          <li>Use cooling coconut oil; try <span class="gloss" tabindex="0">Chandra Bhedana<span class="gloss-tip">Left-nostril breathing: inhale through the left nostril, exhale through the right. Considered cooling in yogic physiology.</span></span> (left-nostril breathing) instead of Bhramari</li>
+          <li>Lean into the forgiveness/release step&mdash;pitta holds grudges</li>
+        </ul>
+      </div>
+      <div class="dosha-card dosha-kapha">
+        <h3>Kapha</h3>
+        <ul>
+          <li>Compress the journal to a single decisive intention&mdash;long evening reflection deepens kapha sluggishness</li>
+          <li>Use lighter mustard oil; keep <span class="gloss" tabindex="0">padabhyanga<span class="gloss-tip">Ayurvedic foot massage</span></span> brief (2 min)</li>
+          <li>Skip the extended review; one consolation, one intention, done</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. FAQ ============ -->
+  <section id="faq">
+    <h2>Common questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">"What if I miss a night?"</div>
+      <div class="faq-a">You do the practice the next night. This is a default, not a streak. The research on Three Good Things found durable effects from as little as one week of nightly practice. Missing a night doesn't reset anything. Missing a month means you restart, which is also fine.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">"What if I don't have a spiritual tradition?"</div>
+      <div class="faq-a">The structure works without the theology. Use the Stoic framing for the review ("what did I do well, what could I do better"), a simple breath for the threshold, and "the day is done" for the surrender. The secular version still captures the body-calming, gratitude, reflection, release, and forward-planning that all three frameworks agree on.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">"What if I don't know my dosha?"</div>
+      <div class="faq-a">Start with the vata defaults: warm sesame oil for <span class="gloss" tabindex="0">padabhyanga<span class="gloss-tip">Ayurvedic foot massage</span></span>, five minutes of body-arrival, and externalizing worries on paper. Vata-pacifying practices are calming and grounding for most people. If you notice you run hot and tend to stay up late being productive, try the pitta modifications instead.</div>
+    </div>
+  </section>
+
+  <!-- ============ 9. CLOSING SYNTHESIS ============ -->
+  <section id="closing" class="closing">
+    <p>The most novel takeaway from putting these three frameworks side by side is that the contemplative traditions were doing emotion-regulation science 1,500 years before the science existed, and the science is now retroactively validating the sequence monks and Ayurvedic physicians worked out empirically: regulate body, label emotion, reframe meaning, release, close with forward orientation. Where the traditions disagree, they disagree usefully. Spiritual practices insist the day belongs to something larger than you, which prevents reflection from collapsing into self-improvement neurosis. Ayurveda insists the body cannot be skipped, which prevents the practice from becoming a head-only exercise that fails because cortisol is still elevated. Science insists on the framing of your prompts, because the same act of looking back at your day produces opposite effects depending on whether curiosity or threat is driving it.</p>
+
+    <p>A practice that integrates all three is harder to corrupt: it cannot become rumination because it ends in surrender, it cannot become bypassing because it requires honest review, and it cannot become a self-help to-do list because it begins with gratitude. Thirty minutes is enough. The discipline is in doing it nightly, in roughly that order, with the body first.</p>
+  </section>
+
+</article>
+
+<script>
+// Source panel toggles
+document.querySelectorAll('.source-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const panel = btn.nextElementSibling;
+    if (!panel || !panel.classList.contains('source-panel')) return;
+    const open = panel.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    panel.setAttribute('aria-hidden', !open);
+  });
+});
+
+// Dosha explainer toggle
+const doshaExpBtn = document.getElementById('dosha-explainer-toggle');
+const doshaExp = document.getElementById('dosha-explainer');
+if (doshaExpBtn && doshaExp) {
+  doshaExpBtn.addEventListener('click', () => {
+    const open = doshaExp.classList.toggle('open');
+    doshaExpBtn.classList.toggle('open', open);
+    doshaExpBtn.setAttribute('aria-expanded', open);
+  });
+}
+
+// Tradition detail reveals
+document.querySelectorAll('.tradition-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const tradition = link.dataset.tradition;
+    const detail = link.parentElement.querySelector(`.tradition-detail[data-tradition="${tradition}"]`);
+    if (!detail) return;
+    // Close all other tradition details in this cell
+    link.parentElement.querySelectorAll('.tradition-detail').forEach(d => {
+      if (d !== detail) d.classList.remove('open');
+    });
+    detail.classList.toggle('open');
+  });
+});
+
+// Dosha filter
+const doshaButtons = document.querySelectorAll('.dosha-filter-btn');
+doshaButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const dosha = btn.dataset.dosha;
+    const isActive = btn.classList.contains('active');
+
+    // Deactivate all
+    doshaButtons.forEach(b => b.classList.remove('active'));
+    document.body.classList.remove('highlight-vata', 'highlight-pitta', 'highlight-kapha');
+
+    if (!isActive) {
+      btn.classList.add('active');
+      document.body.classList.add(`highlight-${dosha}`);
+    }
+  });
+});
+
+// Spine nav: scroll to section and highlight
+const spineDots = document.querySelectorAll('.spine-dot');
+const spineSections = ['opening', 'routine', 'warnings', 'convergence', 'closing'];
+
+spineDots.forEach((dot, i) => {
+  dot.addEventListener('click', () => {
+    const target = document.getElementById(spineSections[i]);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Spine active state on scroll
+function updateSpine() {
+  const scrollY = window.scrollY + window.innerHeight * 0.35;
+  let activeIdx = 0;
+  spineSections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollY) activeIdx = i;
+  });
+  spineDots.forEach((dot, i) => dot.classList.toggle('active', i === activeIdx));
+}
+window.addEventListener('scroll', updateSpine, { passive: true });
+updateSpine();
+
+// Mobile gloss tap
+if ('ontouchstart' in window) {
+  document.querySelectorAll('.gloss').forEach(g => {
+    g.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.querySelectorAll('.gloss.show-tip').forEach(other => {
+        if (other !== g) other.classList.remove('show-tip');
+      });
+      g.classList.toggle('show-tip');
+    });
+  });
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.gloss.show-tip').forEach(g => g.classList.remove('show-tip'));
+  });
+}
+</script>
+
+</body>
+</html>
