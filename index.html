@@ -209,6 +209,7 @@ strong { font-weight: 600; }
   font-size: 0.75rem;
   font-weight: 400;
   margin-bottom: 0.5rem;
+  transition: transform 0.2s;
 }
 
 .move-step-name {
@@ -216,6 +217,28 @@ strong { font-weight: 600; }
   font-weight: 500;
   color: var(--text);
   line-height: 1.3;
+}
+
+a.move-step {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a.move-step:hover .move-step-num {
+  transform: scale(1.08);
+}
+
+.move-step-time {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  letter-spacing: 0.02em;
+}
+
+.five-moves-times {
+  margin: 1.5rem 0 2rem;
 }
 
 .move-step-arrow {
@@ -286,15 +309,8 @@ strong { font-weight: 600; }
   padding: 1.25rem 1.5rem;
   background: var(--bg-card);
   border-radius: 8px;
-  transition: background 0.2s;
-}
-
-.routine-move.essential {
   border-left: 3px solid var(--accent);
-}
-
-.routine-move.optional {
-  opacity: 0.85;
+  transition: background 0.2s;
 }
 
 .routine-move .time-badge {
@@ -321,10 +337,6 @@ strong { font-weight: 600; }
   border: 2px solid var(--bg);
 }
 
-.routine-move.optional .time-dot {
-  background: var(--accent-medium);
-}
-
 .routine-move-header {
   display: flex;
   align-items: baseline;
@@ -346,6 +358,99 @@ strong { font-weight: 600; }
 
 .routine-move-body p { margin-bottom: 0.5rem; }
 .routine-move-body p:last-child { margin-bottom: 0; }
+
+/* ---- Routine phases (five moves) ---- */
+.routine-phase {
+  position: relative;
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 2rem;
+}
+
+.routine-phase-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.routine-phase-header .routine-phase-dot {
+  position: absolute;
+  left: -2.85rem;
+  top: 0.65rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+
+.routine-phase-num {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.routine-phase-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.routine-phase-time {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.routine-phase-bridge {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin: 0 0 0.25rem 2.95rem;
+  line-height: 1.5;
+}
+
+.routine-phase-group {
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.routine-phase-group .routine-move-sub {
+  background: transparent;
+  border-left: none;
+  border-radius: 0;
+  margin-bottom: 0;
+  border-bottom: 1px solid rgba(196, 149, 106, 0.15);
+}
+
+.routine-phase-group .routine-move-sub:last-child {
+  border-bottom: none;
+}
+
+.routine-phase-group .routine-move-sub .time-dot {
+  width: 8px;
+  height: 8px;
+  top: 1.65rem;
+}
+
+.routine-move-sub .routine-move-name {
+  font-size: 1rem;
+}
 
 .source-toggle {
   display: inline-flex;
@@ -580,7 +685,7 @@ body.highlight-kapha .dosha-kapha {
   border-collapse: collapse;
   font-size: 0.88rem;
   line-height: 1.55;
-  min-width: 36rem;
+  min-width: 42rem;
 }
 
 .convergence-table thead th {
@@ -596,10 +701,11 @@ body.highlight-kapha .dosha-kapha {
   white-space: nowrap;
 }
 
-.convergence-table thead th:nth-child(1) { width: 12%; }
-.convergence-table thead th:nth-child(2) { width: 38%; }
-.convergence-table thead th:nth-child(3) { width: 22%; }
-.convergence-table thead th:nth-child(4) { width: 28%; }
+.convergence-table thead th:nth-child(1) { width: 10%; }
+.convergence-table thead th:nth-child(2) { width: 14%; }
+.convergence-table thead th:nth-child(3) { width: 32%; }
+.convergence-table thead th:nth-child(4) { width: 20%; }
+.convergence-table thead th:nth-child(5) { width: 24%; }
 
 .convergence-table tbody td {
   padding: 0.85rem 1rem;
@@ -608,10 +714,25 @@ body.highlight-kapha .dosha-kapha {
   color: var(--text-secondary);
 }
 
-.convergence-table tbody td:first-child {
+.convergence-table tbody tr.convergence-group-first td {
+  border-top: 2px solid var(--accent-medium);
+}
+
+.convergence-table tbody tr:first-child td {
+  border-top: none;
+}
+
+.convergence-table tbody td.convergence-move {
   font-weight: 600;
   color: var(--text);
   font-size: 0.9rem;
+  background: var(--bg-card);
+}
+
+.convergence-table tbody td.convergence-technique {
+  font-weight: 500;
+  color: var(--text);
+  font-size: 0.88rem;
 }
 
 .tradition-link {
@@ -848,6 +969,8 @@ body.highlight-kapha .dosha-card.dosha-kapha {
   .routine-timeline { padding-left: 3.5rem; }
   .routine-move .time-badge { left: -3.5rem; width: 2.5rem; font-size: 0.6rem; }
   .routine-move .time-dot { left: -1.85rem; }
+  .routine-phase-header .routine-phase-dot { left: -1.85rem; }
+  .routine-phase-bridge { margin-left: 0; }
   .routine-timeline::before { left: 0.8rem; }
 }
 </style>
@@ -856,8 +979,8 @@ body.highlight-kapha .dosha-card.dosha-kapha {
 
 <!-- Spine nav -->
 <nav class="spine" aria-label="Section navigation">
-  <button class="spine-dot active" data-target="opening" title="Arrive">
-    <span class="spine-label">Arrive</span>
+  <button class="spine-dot active" data-target="opening" title="Overview">
+    <span class="spine-label">Overview</span>
   </button>
   <div class="spine-line"></div>
   <button class="spine-dot" data-target="routine" title="The practice">
@@ -881,35 +1004,76 @@ body.highlight-kapha .dosha-card.dosha-kapha {
 
   <!-- ============ 1. OPENING ============ -->
   <section id="opening">
-    <h1>The Converging Evening Review</h1>
-    <p class="subtitle">A 30-minute nightly practice at the intersection of contemplative spirituality, Ayurveda, and affective science</p>
+    <h1>The Evening Review</h1>
+    <p class="subtitle"><b>A 30-minute nightly practice at the intersection of contemplative spirituality, Ayurveda, and modern psychology</b></p>
 
-    <p>Three very different traditions&mdash;2,000-year-old contemplative spirituality, classical Ayurveda, and contemporary affective science&mdash;independently converge on the same five-move structure for an end-of-day practice. That convergence is the most useful finding, because it lets you build a single nightly routine that satisfies all three frameworks at once rather than choosing between them. Spiritual practices supply the meaning frame: the day belongs to something larger than you. Ayurveda supplies the body-first wind-down that science confirms is necessary for the mind to actually quiet. Modern psychology supplies the evidence-based prompts and the warning labels&mdash;particularly that bedtime is the wrong moment for trauma processing or unstructured worry.</p>
+    <p>Three very different traditions&mdash;2,000-year-old contemplative spirituality, classical Ayurveda, and modern psychology&mdash;independently converge on the same five-move structure for an end-of-day practice. That convergence is the most useful finding, because it lets you build a single nightly routine that satisfies all three frameworks at once rather than choosing between them.</p>
+    
+    <ul>
+      <li><b>Contemplative spirituality</b> supply the meaning frame: <em>the day belongs to something larger than you.</em></li>
+      <li><b>Ayurveda</b> supplies the body-first wind-down that quiets the mind.</li>
+      <li><b>Modern psychology</b> supplies the evidence-based prompts and the warning labels&mdash;particularly that bedtime is the wrong moment for trauma processing or unstructured worry.</li>
+    </ul>
 
     <div class="five-moves" role="list" aria-label="The five moves">
-      <div class="move-step" role="listitem">
+      <a class="move-step" href="#move-arrive" role="listitem">
         <div class="move-step-num">1</div>
         <div class="move-step-name">Arrive</div>
-      </div>
+      </a>
       <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
-      <div class="move-step" role="listitem">
+      <a class="move-step" href="#move-thank" role="listitem">
         <div class="move-step-num">2</div>
         <div class="move-step-name">Thank</div>
-      </div>
+      </a>
       <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
-      <div class="move-step" role="listitem">
+      <a class="move-step" href="#move-review" role="listitem">
         <div class="move-step-num">3</div>
         <div class="move-step-name">Review</div>
-      </div>
+      </a>
       <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
-      <div class="move-step" role="listitem">
+      <a class="move-step" href="#move-release" role="listitem">
         <div class="move-step-num">4</div>
         <div class="move-step-name">Release</div>
-      </div>
+      </a>
       <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
-      <div class="move-step" role="listitem">
+      <a class="move-step" href="#move-intention" role="listitem">
         <div class="move-step-num">5</div>
         <div class="move-step-name">Set intention</div>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- ============ THE 5-MINUTE VERSION ============ -->
+  <section id="five-min">
+    <h2>The 5-minute version</h2>
+    <p>Start here. The practice that actually happens beats the practice that doesn't. This compressed version hits all five moves in five minutes&mdash;one minute each.</p>
+
+    <div class="five-min-card">
+      <div class="move-row">
+        <span class="move-time">1 min</span>
+        <span class="move-name">Arrive</span>
+        <span class="move-desc">Five rounds of <span class="gloss" tabindex="0">Bhramari<span class="gloss-tip">Humming-bee breath: inhale through the nose, exhale while humming with lips closed</span></span> (humming-bee breath), eyes closed. Inhale through the nose, exhale on a long hum with lips sealed.</span>
+      </div>
+      <div class="move-row">
+        <span class="move-time">1 min</span>
+        <span class="move-name">Thank</span>
+        <span class="move-desc">Name one specific good thing from today, aloud or on paper. Say why it happened.</span>
+      </div>
+      <div class="move-row">
+        <span class="move-time">1 min</span>
+        <span class="move-name">Review</span>
+        <span class="move-desc">Scan the day: one moment you felt alive, one moment you felt resistant. No analysis&mdash;just notice.</span>
+      </div>
+      <div class="move-row">
+        <span class="move-time">1 min</span>
+        <span class="move-name">Release</span>
+        <span class="move-desc">One line of forgiveness&mdash;toward another or toward yourself. Name one feeling and let it go.</span>
+      </div>
+      <div class="move-row">
+        <span class="move-time">1 min</span>
+        <span class="move-name">Set intention</span>
+        <span class="move-desc">Write one to-do for tomorrow and one "if X, then Y" plan. Close your eyes. Done.</span>
       </div>
     </div>
   </section>
@@ -920,12 +1084,53 @@ body.highlight-kapha .dosha-card.dosha-kapha {
 
     <p class="sequencing">Body before heart, heart before mind, mind before sleep.</p>
 
-    <p>Embodied calming opens parasympathetic tone so the reflection that follows is reflection, not rumination. The routine ends on the most sleep-conducive moves: gratitude, cognitive offload, surrender. The total fits in 30&nbsp;minutes; on busy nights, keep only the moves marked with a gold bar to trim to 15.</p>
+    <p>Same five moves as above&mdash;Arrive through Set intention&mdash;expanded into seven substeps when you have thirty minutes. Embodied calming opens parasympathetic tone so the reflection that follows is reflection, not rumination.</p>
+
+    <div class="five-moves five-moves-times" role="list" aria-label="Five moves with time ranges">
+      <a class="move-step" href="#move-arrive" role="listitem">
+        <div class="move-step-num">1</div>
+        <div class="move-step-name">Arrive</div>
+        <div class="move-step-time">0&ndash;8 min</div>
+      </a>
+      <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
+      <a class="move-step" href="#move-thank" role="listitem">
+        <div class="move-step-num">2</div>
+        <div class="move-step-name">Thank</div>
+        <div class="move-step-time">8&ndash;13 min</div>
+      </a>
+      <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
+      <a class="move-step" href="#move-review" role="listitem">
+        <div class="move-step-num">3</div>
+        <div class="move-step-name">Review</div>
+        <div class="move-step-time">13&ndash;20 min</div>
+      </a>
+      <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
+      <a class="move-step" href="#move-release" role="listitem">
+        <div class="move-step-num">4</div>
+        <div class="move-step-name">Release</div>
+        <div class="move-step-time">20&ndash;24 min</div>
+      </a>
+      <div class="move-step-arrow" aria-hidden="true">&#8594;</div>
+      <a class="move-step" href="#move-intention" role="listitem">
+        <div class="move-step-num">5</div>
+        <div class="move-step-name">Set intention</div>
+        <div class="move-step-time">24&ndash;30 min</div>
+      </a>
+    </div>
 
     <div class="routine-timeline">
 
-      <!-- Move 1: Body-arrival -->
-      <div class="routine-move essential dosha-vata dosha-pitta dosha-kapha" data-move="arrive">
+      <!-- Phase 1: Arrive -->
+      <div class="routine-phase" data-move="arrive" id="move-arrive">
+        <header class="routine-phase-header">
+          <span class="routine-phase-dot" aria-hidden="true"></span>
+          <span class="routine-phase-num">1</span>
+          <span class="routine-phase-name">Arrive</span>
+          <span class="routine-phase-time">0&ndash;8 min</span>
+          <span class="routine-phase-bridge">Settle the body, then mark the threshold.</span>
+        </header>
+        <div class="routine-phase-group">
+      <div class="routine-move routine-move-sub dosha-vata dosha-pitta dosha-kapha" data-move="arrive">
         <div class="time-badge">0&ndash;6<br>min</div>
         <div class="time-dot"></div>
         <div class="routine-move-header">
@@ -946,8 +1151,8 @@ body.highlight-kapha .dosha-card.dosha-kapha {
         </div>
       </div>
 
-      <!-- Move 2: Threshold -->
-      <div class="routine-move optional" data-move="arrive">
+      <!-- Substep: Threshold -->
+      <div class="routine-move routine-move-sub" data-move="arrive">
         <div class="time-badge">6&ndash;8<br>min</div>
         <div class="time-dot"></div>
         <div class="routine-move-header">
@@ -966,9 +1171,18 @@ body.highlight-kapha .dosha-card.dosha-kapha {
           </div>
         </div>
       </div>
+        </div>
+      </div>
 
-      <!-- Move 3: Three Good Things -->
-      <div class="routine-move essential" data-move="thank">
+      <!-- Phase 2: Thank -->
+      <div class="routine-phase" data-move="thank" id="move-thank">
+        <header class="routine-phase-header">
+          <span class="routine-phase-dot" aria-hidden="true"></span>
+          <span class="routine-phase-num">2</span>
+          <span class="routine-phase-name">Thank</span>
+          <span class="routine-phase-time">8&ndash;13 min</span>
+        </header>
+      <div class="routine-move routine-move-sub" data-move="thank">
         <div class="time-badge">8&ndash;13<br>min</div>
         <div class="time-dot"></div>
         <div class="routine-move-header">
@@ -988,9 +1202,17 @@ body.highlight-kapha .dosha-card.dosha-kapha {
           </div>
         </div>
       </div>
+      </div>
 
-      <!-- Move 4: Honest review -->
-      <div class="routine-move essential" data-move="review">
+      <!-- Phase 3: Review -->
+      <div class="routine-phase" data-move="review" id="move-review">
+        <header class="routine-phase-header">
+          <span class="routine-phase-dot" aria-hidden="true"></span>
+          <span class="routine-phase-num">3</span>
+          <span class="routine-phase-name">Review</span>
+          <span class="routine-phase-time">13&ndash;20 min</span>
+        </header>
+      <div class="routine-move routine-move-sub" data-move="review">
         <div class="time-badge">13&ndash;20<br>min</div>
         <div class="time-dot"></div>
         <div class="routine-move-header">
@@ -1011,9 +1233,17 @@ body.highlight-kapha .dosha-card.dosha-kapha {
           </div>
         </div>
       </div>
+      </div>
 
-      <!-- Move 5: Release -->
-      <div class="routine-move essential" data-move="release">
+      <!-- Phase 4: Release -->
+      <div class="routine-phase" data-move="release" id="move-release">
+        <header class="routine-phase-header">
+          <span class="routine-phase-dot" aria-hidden="true"></span>
+          <span class="routine-phase-num">4</span>
+          <span class="routine-phase-name">Release</span>
+          <span class="routine-phase-time">20&ndash;24 min</span>
+        </header>
+      <div class="routine-move routine-move-sub" data-move="release">
         <div class="time-badge">20&ndash;24<br>min</div>
         <div class="time-dot"></div>
         <div class="routine-move-header">
@@ -1029,13 +1259,23 @@ body.highlight-kapha .dosha-card.dosha-kapha {
           <div class="source-panel-inner">
             <div class="source-row"><span class="source-label">Science</span><span>Cognitive reappraisal (Webb, Miles &amp; Sheeran, <em>Psychological Bulletin</em> 2012, d&nbsp;=&nbsp;0.36); self-distancing (Kross 2014); Buhle et al. 48-study fMRI meta-analysis confirms dlPFC engagement and amygdala quieting.</span></div>
             <div class="source-row"><span class="source-label">Spiritual</span><span>Bedtime Shema forgiveness; Seneca's "now I forgive you"; <em>istighfar</em>; Buddhist dedication of merit</span></div>
-            <div class="source-row"><span class="source-label">Ayurveda</span><span><span class="gloss" tabindex="0">Atma-vichara<span class="gloss-tip">Self-inquiry ("Who am I?"), the central practice taught by Ramana Maharshi</span></span>; pitta-release journaling</span></div>
+            <div class="source-row"><span class="source-label">Ayurveda</span><span>pitta-release journaling</span></div>
           </div>
         </div>
       </div>
+      </div>
 
-      <!-- Move 6: WOOP + to-do -->
-      <div class="routine-move essential" data-move="intention">
+      <!-- Phase 5: Set intention -->
+      <div class="routine-phase" data-move="intention" id="move-intention">
+        <header class="routine-phase-header">
+          <span class="routine-phase-dot" aria-hidden="true"></span>
+          <span class="routine-phase-num">5</span>
+          <span class="routine-phase-name">Set intention</span>
+          <span class="routine-phase-time">24&ndash;30 min</span>
+          <span class="routine-phase-bridge">Plan tomorrow, then surrender the day.</span>
+        </header>
+        <div class="routine-phase-group">
+      <div class="routine-move routine-move-sub" data-move="intention">
         <div class="time-badge">24&ndash;28<br>min</div>
         <div class="time-dot"></div>
         <div class="routine-move-header">
@@ -1056,8 +1296,8 @@ body.highlight-kapha .dosha-card.dosha-kapha {
         </div>
       </div>
 
-      <!-- Move 7: Surrender -->
-      <div class="routine-move essential" data-move="intention">
+      <!-- Substep: Surrender -->
+      <div class="routine-move routine-move-sub" data-move="intention">
         <div class="time-badge">28&ndash;30<br>min</div>
         <div class="time-dot"></div>
         <div class="routine-move-header">
@@ -1073,55 +1313,23 @@ body.highlight-kapha .dosha-card.dosha-kapha {
           <div class="source-panel-inner">
             <div class="source-row"><span class="source-label">Spiritual</span><span>Compline (<em>Nunc Dimittis</em>); Ramana Maharshi's <em>Nan Yar?</em> &sect;13&ndash;14; <span class="gloss" tabindex="0">Hamapil<span class="gloss-tip">Jewish bedtime blessing: surrendering one's soul to God before sleep</span></span> blessing; Buddhist dedication of merit</span></div>
             <div class="source-row"><span class="source-label">Science</span><span>Cognitive offloading complete; the to-do list and reappraisal work is done, so the mind has nothing left to hold</span></div>
+            <div class="source-row"><span class="source-label">Ayurveda</span><span><span class="gloss" tabindex="0">Atma-vichara<span class="gloss-tip">Self-inquiry ("Who am I?"), the central practice taught by Ramana Maharshi</span></span></span></div>
           </div>
+        </div>
+      </div>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- ============ 3. FIVE-MINUTE VERSION ============ -->
-  <section id="five-min">
-    <h2>The 5-minute version</h2>
-    <p>For your first night, or any night when 30 minutes isn't happening. The practice that actually happens beats the practice that doesn't.</p>
-
-    <div class="five-min-card">
-      <div class="move-row">
-        <span class="move-time">1 min</span>
-        <span class="move-name">Breathe</span>
-        <span class="move-desc">Five rounds of <span class="gloss" tabindex="0">Bhramari<span class="gloss-tip">Humming-bee breath: inhale through the nose, exhale while humming with lips closed</span></span> (humming-bee breath), eyes closed. Inhale through the nose, exhale on a long hum with lips sealed.</span>
-      </div>
-      <div class="move-row">
-        <span class="move-time">2 min</span>
-        <span class="move-name">Gratitude</span>
-        <span class="move-desc">Name one specific good thing from today, aloud or on paper. Say why it happened.</span>
-      </div>
-      <div class="move-row">
-        <span class="move-time">2 min</span>
-        <span class="move-name">Tomorrow</span>
-        <span class="move-desc">Write one specific to-do item for tomorrow and one "if X, then Y" plan. Close your eyes. Done.</span>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ 4. RUMINATION VS REFLECTION ============ -->
   <section id="warnings">
-    <h2>The most important distinction</h2>
+    <h2>❌ Rumination | ✅ Reflection</h2>
     <p>The same act of looking back at your day produces opposite effects depending on what drives it. Trapnell and Campbell (1999) distinguished two kinds of self-attention that look identical from the outside but diverge sharply in outcome. The framing of your prompts determines which one you are doing.</p>
 
     <div class="compare-grid">
-      <div class="compare-col reflection">
-        <h3>Reflection</h3>
-        <div class="compare-driver">Curiosity-driven &middot; Meaning-focused</div>
-        <ul>
-          <li>"What did I learn today?"</li>
-          <li>"Where did I feel most alive?"</li>
-          <li>"What would I do differently, and why?"</li>
-          <li>"What surprised me?"</li>
-          <li>"Why did [my name] react that way?"</li>
-        </ul>
-        <div class="compare-outcome">Produces self-knowledge, emotional clarity, and better sleep.</div>
-      </div>
       <div class="compare-col rumination">
         <h3>Rumination</h3>
         <div class="compare-driver">Threat-driven &middot; Repetitive</div>
@@ -1133,6 +1341,18 @@ body.highlight-kapha .dosha-card.dosha-kapha {
           <li>"I should have known better."</li>
         </ul>
         <div class="compare-outcome">Predicts depression, insomnia, and sustained physiological arousal.</div>
+      </div>
+      <div class="compare-col reflection">
+        <h3>Reflection</h3>
+        <div class="compare-driver">Curiosity-driven &middot; Meaning-focused</div>
+        <ul>
+          <li>"What did I learn today?"</li>
+          <li>"Where did I feel most alive?"</li>
+          <li>"What would I do differently, and why?"</li>
+          <li>"What surprised me?"</li>
+          <li>"Why did [my name] react that way?"</li>
+        </ul>
+        <div class="compare-outcome">Produces self-knowledge, emotional clarity, and better sleep.</div>
       </div>
     </div>
 
@@ -1163,23 +1383,25 @@ body.highlight-kapha .dosha-card.dosha-kapha {
   <!-- ============ 6. CONVERGENCE TABLE ============ -->
   <section id="convergence">
     <h2>Why these three traditions converge</h2>
-    <p>The structural overlap is striking enough to tabulate. Each row is one of the five moves; each column shows what a different framework calls it and why it matters. Click any tradition name for its fuller story.</p>
+    <p>The structural overlap is striking enough to tabulate. Each row is one substep from the thirty-minute practice, grouped under the five moves; each column shows what a different framework calls it and why it matters. Click any tradition name for its fuller story.</p>
 
     <div class="convergence-table-wrap">
       <table class="convergence-table">
         <thead>
           <tr>
             <th>Move</th>
+            <th>Technique</th>
             <th>Spiritual source</th>
             <th>Ayurvedic source</th>
             <th>Scientific evidence</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>Body-arrival</td>
+          <tr class="convergence-group-first">
+            <td rowspan="2" class="convergence-move">Arrive</td>
+            <td class="convergence-technique">Body-arrival</td>
             <td>
-              <span class="tradition-link" data-tradition="compline">Compline</span> opening; <span class="tradition-link" data-tradition="centering">Centering Prayer</span> settling
+              <span class="tradition-link" data-tradition="compline">Compline</span> opening; <span class="tradition-link" data-tradition="centering">Centering Prayer</span> settling gesture
               <div class="tradition-detail" data-tradition="compline">
                 <div class="tradition-detail-inner">Christian Compline is a 10-minute liturgy whose entire theological function is rehearsing surrender into sleep. It ends with the Nunc Dimittis and "Into your hands I commend my spirit"&mdash;what Talmudic tradition calls "one-sixtieth of death."</div>
               </div>
@@ -1188,10 +1410,17 @@ body.highlight-kapha .dosha-card.dosha-kapha {
               </div>
             </td>
             <td><span class="gloss" tabindex="0">Padabhyanga<span class="gloss-tip">Ayurvedic foot massage with warm oil</span></span>, <span class="gloss" tabindex="0">nasya<span class="gloss-tip">Nasal oil application, two drops per nostril</span></span>, <span class="gloss" tabindex="0">Bhramari<span class="gloss-tip">Humming-bee breath</span></span></td>
-            <td>Vagal activation; positive pre-sleep cognitions (Wood 2009)</td>
+            <td>Vagal activation via humming breath; positive pre-sleep cognitions (Wood 2009)</td>
           </tr>
           <tr>
-            <td>Gratitude</td>
+            <td class="convergence-technique">Threshold</td>
+            <td>Liturgical threshold marking across traditions; Compline opening versicle; Examen opening</td>
+            <td>&mdash;</td>
+            <td>Signals the brain it can stop scanning for tasks; cognitive boundary-setting</td>
+          </tr>
+          <tr class="convergence-group-first">
+            <td class="convergence-move">Thank</td>
+            <td class="convergence-technique">Three good things</td>
             <td>
               <span class="tradition-link" data-tradition="examen">Examen</span> step 2; <em>Modeh Ani</em>; <span class="tradition-link" data-tradition="sufi">muhasaba</span> <em>shukr</em>; Pythagoras
               <div class="tradition-detail" data-tradition="examen">
@@ -1204,8 +1433,9 @@ body.highlight-kapha .dosha-card.dosha-kapha {
             <td><span class="gloss" tabindex="0">Sattva<span class="gloss-tip">Clarity, harmony, goodness&mdash;one of three qualities of mind</span></span> cultivation</td>
             <td>Three Good Things (Seligman 2005, durable 6-month effects); Emmons &amp; McCullough 2003</td>
           </tr>
-          <tr>
-            <td>Honest review</td>
+          <tr class="convergence-group-first">
+            <td class="convergence-move">Review</td>
+            <td class="convergence-technique">Honest review</td>
             <td>
               Examen step 3; <span class="tradition-link" data-tradition="stoic">Seneca's three questions</span>; <span class="tradition-link" data-tradition="jewish"><em>cheshbon hanefesh</em></span>; <span class="tradition-link" data-tradition="buddhist">Five Recollections</span>
               <div class="tradition-detail" data-tradition="stoic">
@@ -1219,23 +1449,31 @@ body.highlight-kapha .dosha-card.dosha-kapha {
               </div>
             </td>
             <td>Doshic check-in; <span class="gloss" tabindex="0">guna<span class="gloss-tip">Three qualities of mind: sattva, rajas, tamas</span></span> review</td>
-            <td>Reflection vs. rumination (Trapnell &amp; Campbell 1999); reappraisal (Gross)</td>
+            <td>Reflection vs. rumination (Trapnell &amp; Campbell 1999); self-distancing (Kross 2014); reappraisal (Gross)</td>
           </tr>
-          <tr>
-            <td>Release</td>
+          <tr class="convergence-group-first">
+            <td class="convergence-move">Release</td>
+            <td class="convergence-technique">Forgiveness &amp; letting go</td>
             <td>
-              Bedtime Shema forgiveness; Seneca's "now I forgive you"; <em>istighfar</em>; dedication of merit
+              Bedtime Shema forgiveness; Seneca's "now I forgive you"; <em>istighfar</em>
             </td>
-            <td><span class="gloss" tabindex="0">Atma-vichara<span class="gloss-tip">Self-inquiry: "Who am I?"</span></span>; pitta-release journaling</td>
-            <td>Self-distancing (Kross 2014); reappraisal (Webb 2012, d&nbsp;=&nbsp;0.36)</td>
+            <td>pitta-release journaling</td>
+            <td>Cognitive reappraisal (Webb 2012, d&nbsp;=&nbsp;0.36); amygdala quieting (Buhle et al. fMRI meta-analysis)</td>
           </tr>
-          <tr>
-            <td>Forward intention</td>
+          <tr class="convergence-group-first">
+            <td rowspan="2" class="convergence-move">Set intention</td>
+            <td class="convergence-technique">WOOP + to-do list</td>
             <td>
-              Examen step 5; Marcus Aurelius; <span class="gloss" tabindex="0"><em>musharata</em><span class="gloss-tip">Morning intention-setting in the Sufi daily cycle</span></span>
+              Examen step 5; Marcus Aurelius's morning preview; <span class="gloss" tabindex="0"><em>musharata</em><span class="gloss-tip">Morning intention-setting in the Sufi daily cycle</span></span>
             </td>
             <td><span class="gloss" tabindex="0">Sankalpa<span class="gloss-tip">A heartfelt intention or resolve</span></span></td>
-            <td>WOOP / if-then plans (Gollwitzer &amp; Sheeran, d&nbsp;=&nbsp;0.65); to-do list (Scullin 2018, &minus;9&nbsp;min sleep latency)</td>
+            <td>WOOP / if-then plans (Gollwitzer &amp; Sheeran, d&nbsp;=&nbsp;0.65); bedtime to-do list (Scullin 2018, &minus;9&nbsp;min sleep latency)</td>
+          </tr>
+          <tr>
+            <td class="convergence-technique">Surrender</td>
+            <td>Compline <em>Nunc Dimittis</em>; <span class="gloss" tabindex="0">Hamapil<span class="gloss-tip">Jewish bedtime blessing surrendering sleep to God</span></span>; Buddhist dedication of merit; Ramana Maharshi</td>
+            <td><span class="gloss" tabindex="0">Atma-vichara<span class="gloss-tip">Self-inquiry: "Who am I?"</span></span></td>
+            <td>Cognitive offloading complete; mind has nothing left to hold before sleep</td>
           </tr>
         </tbody>
       </table>
